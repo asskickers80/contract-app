@@ -3,7 +3,6 @@ import CategoryPicker from '../components/CategoryPicker.jsx'
 import { PRODUCTS } from '../data/products.js'
 import { formatBizNo, formatComma, parseAmount, addMonths, formatKoreanDate } from '../lib/format.js'
 import { validateDraft } from '../lib/draft.js'
-import { isSupabaseConfigured } from '../lib/supabase.js'
 
 const PERIOD_OPTIONS = [1, 3, 6, 12]
 
@@ -71,12 +70,6 @@ export default function ContractForm({ draft, onChange, onGenerate }) {
   return (
     <div className="pb-32">
       <div className="mx-auto mt-4 max-w-2xl space-y-4 px-4">
-        {!isSupabaseConfigured && (
-          <p className="rounded-xl bg-warn px-4 py-2.5 text-xs leading-relaxed text-on-warn">
-            Supabase 미설정 — PDF 생성·전달은 되지만 저장·목록은 동작하지 않아요. (설정 ⚙ 참고)
-          </p>
-        )}
-
         <Section title="건별 입력">
           <div className="space-y-4">
             <TextInput label="상호" required value={draft.storeName} onChange={v => set({ storeName: v })} placeholder="예: 행복분식" />

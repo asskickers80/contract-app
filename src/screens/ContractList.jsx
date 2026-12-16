@@ -60,7 +60,6 @@ export default function ContractList() {
         </form>
 
         {loading && <p className="py-10 text-center text-sm text-fg-hint">불러오는 중…</p>}
-        {error && <p className="rounded-xl bg-warn px-4 py-3 text-sm text-on-warn">{error}</p>}
         {!loading && !error && rows.length === 0 && (
           <p className="py-10 text-center text-sm text-fg-hint">저장된 계약서가 없어요.</p>
         )}
