@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import CaptureBoard from '../components/CaptureBoard.jsx'
 import { takeIntranetPending, hasIntranetPending, takeCaptureImage, hasCaptureImage } from '../lib/intranetText.js'
 import { loadCardBoard, saveCardBoard, patchCardBoard, listCardBoards, deleteCardBoard, imageSig } from '../lib/boardStore.js'
-import SyncBanner from '../components/SyncBanner.jsx'
 import { formatPhone, formatComma, parseAmount, formatBizNo } from '../lib/format.js'
 import { loadUi, saveUi, FRESH_LAUNCH } from '../lib/uiState.js'
 import { useBackClose } from '../lib/backNav.js'
@@ -228,7 +227,6 @@ function HomeScreen({ onNew, onLibrary }) {
     // 짧은 화면에서는 내용이 위로 넘쳐 상단 탭을 덮지 않고 스크롤되게 (넘치지 않으면 가운데 정렬 그대로)
     <div className="h-full overflow-y-auto">
     <div className="flex min-h-full flex-col items-center justify-center gap-6 px-8 py-6">
-      <div className="w-full max-w-sm"><SyncBanner /></div>
       <h1 className="text-2xl font-extrabold text-fg">캡처 뷰어</h1>
 
       <div className="flex w-full max-w-sm flex-col gap-4">
@@ -391,7 +389,6 @@ function LibraryScreen({ onOpen, onBack }) {
       </div>
 
       <div className="flex-1 overflow-y-auto pb-6">
-        <SyncBanner />
         {loading && <p className="py-10 text-center text-sm text-fg-hint">불러오는 중…</p>}
 
         {!loading && (

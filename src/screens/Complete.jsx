@@ -46,22 +46,15 @@ export default function Complete({ result, onNewContract }) {
           <p className="mt-1 text-[12.5px] text-fg-2">{fileName}</p>
         </div>
 
-        {/* 저장 상태 */}
-        <div className={`mt-6 rounded-xl px-4 py-3 text-[12.5px] font-bold ${savedRow ? 'bg-ok text-on-ok' : 'bg-warn text-on-warn'}`}>
-          {savedRow ? (
-            '✓ 계약서가 저장되었습니다.'
-          ) : (
-            <div className="flex items-center justify-between gap-3">
-              <span>저장 안 됨: {saveError}</span>
-              {isSupabaseConfigured && (
-                <button onClick={retrySave} disabled={saving}
-                  className="shrink-0 rounded-full bg-on-warn px-3.5 py-2 text-xs font-bold text-warn disabled:opacity-50">
-                  {saving ? '저장 중…' : '다시 저장'}
-                </button>
-              )}
-            </div>
-          )}
-        </div>
+        {/* 저장 실패 시에만 재시도 버튼 (성공 안내·경고 배너는 없음) */}
+        {!savedRow && isSupabaseConfigured && (
+          <div className="mt-6 flex justify-center">
+            <button onClick={retrySave} disabled={saving}
+              className="rounded-full bg-chip px-5 py-2.5 text-sm font-bold text-fg-2 active:opacity-80 disabled:opacity-50">
+              {saving ? '저장 중…' : '다시 저장'}
+            </button>
+          </div>
+        )}
 
         {/* 고객에게 보내기 · 광고료 결제 — iPad 가로에서 2열 */}
         <div className="mt-4 grid gap-3 sm:grid-cols-2 sm:items-stretch">
@@ -73,7 +66,7 @@ export default function Complete({ result, onNewContract }) {
           </button>
           {shareStatus === 'shared' && <p className="mt-2 text-center text-sm font-semibold text-on-ok">✓ 전달을 완료했어요</p>}
           {shareStatus === 'downloaded' && (
-            <p className="mt-2 text-center text-xs text-on-warn">
+            <p className="mt-2 text-center text-xs text-fg-2">
               PDF를 다운로드했어요
             </p>
           )}
